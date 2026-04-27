@@ -1,0 +1,50 @@
+@use 'base/variables' as v;
+@use 'base/mixins' as m;
+
+
+.formulario {
+  max-width: 60rem; // Limita el ancho en PC para que no se vea gigante
+   // Centra el formulario en la pantalla
+  text-align: center;
+  fieldset {
+    border: 1px solid v.$blanco; /* Grosor, estilo y color */
+    border-radius: 1rem;       /* Esquinas redondeadas */
+  }
+}
+
+.campo {
+    display: flex;
+    margin-bottom: 2rem;
+    align-items: center;
+    flex-direction: column; // Por defecto: uno arriba del otro (Móvil)
+
+  @include m.tablet{
+        flex-direction: row; // En tablets/PC: uno al lado del otro
+  }
+
+  label {
+    flex: 0 0 1rem;
+    margin-bottom: 1rem; // Espacio abajo en móvil
+
+    @include m.tablet{
+    flex: 0 0 10rem;
+      margin-bottom: 0; // Quita el espacio en PC
+      text-align: left;
+      padding-right: 2rem;
+    }
+  }
+
+  input {
+    flex: 1; // Toma todo el espacio disponible
+    width: 100%; // Asegura que llene el contenedor en móvil
+    border: none;
+    padding: calc(v.$separacion / 4);
+    border-radius: 1rem;
+    &:disabled{
+        background-color: lighten(v.$negro, 30%);
+        color: v.$blanco;
+        cursor: text;
+    }
+  }
+ 
+}

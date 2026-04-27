@@ -1,0 +1,34 @@
+@use 'base/variables' as v;
+@use 'base/mixins' as m;
+@use "sass:color";
+
+
+.tabs{
+   @include m.tablet{
+        display: flex;
+        gap: 1rem;
+   }
+    button{
+        background-color: v.$azul;
+        border: none;
+        border-radius: .5rem;
+        color: v.$blanco;
+        display: block;
+        width: 100%;
+        margin-bottom: 1rem;
+        text-transform: uppercase;
+        font-weight: v.$bold;
+        transition: background-color 300ms ease;
+        
+        &:hover{
+            cursor: pointer;
+           // Toma el azul, lo oscurese un -20%, lo satura un 10% y le da transparencia
+            background-color: color.adjust(v.$azul, $lightness: -10%, $saturation: 10%, $alpha: -0.2);
+            color: color.adjust(v.$blanco, $lightness: -5%); 
+        }
+        &.actual{
+            background-color: v.$blanco;
+            color: v.$azul;
+        }
+    }
+}

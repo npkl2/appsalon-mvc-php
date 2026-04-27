@@ -1,0 +1,41 @@
+@use 'base/variables' as v;
+.citas {
+    list-style: none;
+    padding: 0;
+
+    li {
+        padding: 1rem;
+        margin-bottom: 1rem; // Espacio entre cuadros
+        border: 1px solid transparent; // Borde invisible por defecto
+        transition: border 0.3s ease;
+
+        p {
+            margin: 5px 0; // Controla el espacio entre líneas
+            font-weight: v.$bold;
+            color: v.$azul;
+            
+            span, .servicio {
+                font-weight: v.$regular;
+                color: v.$blanco;
+            }
+        }
+
+       
+
+        // EL HOVER AHORA RODEA TODO EL CUADRO
+        &:hover {
+            border: 1px solid v.$gris;
+        }
+    }
+}
+
+.servicios{
+    @extend .citas;
+    .acciones{
+        margin: 0;
+    }
+    .boton,
+    .boton-eliminar{
+        margin: 0;
+    }
+}
